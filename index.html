@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>躉繳壽險商品佣金率大解析</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css" />
+  <style>
+    :root {
+      --accent:  #e8643a;   /* 橘紅 */
+      --accent2: #4fc3f7;   /* 青色 */
+      --success: #81c784;   /* 綠色 */
+      --warn:    #ffb74d;   /* 琥珀色 */
+      --highlight: #ff5252; /* 鮮紅高亮 */
+    }
+
+    .reveal {
+      font-family: 'Segoe UI', 'Noto Sans TC', sans-serif;
+    }
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: 'Segoe UI', 'Noto Sans TC', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .reveal h1 { font-size: 1.8em; line-height: 1.2; }
+    .reveal h2 { font-size: 1.3em; color: var(--accent2); margin-bottom: 0.4em; }
+    .reveal h3 { font-size: 0.95em; color: #fff; }
+    .reveal .progress { color: var(--accent); }
+    
+    /* === Tables style === */
+    .reveal table {
+      font-size: 0.35em;
+      border-collapse: collapse;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .reveal table th {
+      background: rgba(79, 195, 247, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--accent2);
+      font-weight: bold;
+      text-align: center;
+      padding: 5px 8px;
+    }
+    .reveal table td {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 3px 6px;
+      text-align: center;
+    }
+    .reveal table tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    
+    /* === Highlighting === */
+    .highlight-row {
+      background: rgba(255, 82, 82, 0.1) !important;
+    }
+    .highlight-text {
+      color: var(--highlight) !important;
+      font-weight: bold !important;
+    }
+    
+    /* === Title Slide === */
+    .title-slide {
+      text-align: center;
+      padding: 20px;
+    }
+    .title-slide .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      background: rgba(232, 100, 58, 0.2);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 20px;
+      font-size: 0.5em;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.0em;
+      font-weight: 600;
+    }
+    .title-slide .subtitle { font-size: 0.7em; color: #ccc; margin-top: 0.5em; }
+    .title-slide .author { margin-top: 1.8em; font-size: 0.45em; color: #999; }
+    
+    /* === Stat cards === */
+    .stat-row { display: flex; gap: 10px; justify-content: center; margin-top: 0.5em; flex-wrap: wrap; }
+    .stat-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 8px 12px;
+      text-align: center;
+      width: 14%;
+      min-width: 110px;
+    }
+    .stat-card .num { font-size: 1.2em; font-weight: 800; color: var(--accent2); line-height: 1.1; }
+    .stat-card .num.highest { color: var(--highlight); }
+    .stat-card .company { font-size: 0.4em; color: #aaa; margin-top: 2px; }
+    .stat-card .label { font-size: 0.35em; font-weight: bold; color: #fff; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* === Slide footer/header === */
+    .slide-footer {
+      position: absolute;
+      bottom: 20px;
+      left: 30px;
+      font-size: 0.35em;
+      color: #777;
+    }
+    
+    .scrollable-slide-container {
+      max-height: 480px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+    /* Scrollbar style */
+    .scrollable-slide-container::-webkit-scrollbar {
+      width: 5px;
+    }
+    .scrollable-slide-container::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.02);
+    }
+    .scrollable-slide-container::-webkit-scrollbar-thumb {
+      background: rgba(79, 195, 247, 0.3);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- Slide 1: Cover -->
+    <section data-background-image="images/cover.jpg" data-background-opacity="0.3" data-background-size="cover">
+      <div class="title-slide">
+        <div class="tag">問大師家族辦公室 · 財務規劃專題</div>
+        <h1>躉繳壽險商品<br/>佣金率大解析</h1>
+        <p class="subtitle">六大壽險公司 躉繳商品首年實際佣金與投保年齡比較</p>
+        <p class="author">分析團隊：Antigravity | 報告日期：2026年7月</p>
+      </div>
+    </section>
+
+    <!-- Slide 2: VIZ Comparison -->
+    <section>
+      <h2>跨公司首年實際佣金率對決 (躉繳)</h2>
+      <p style="font-size: 0.45em; color: #aaa; margin-top: -10px;">初年度服務報酬率 (FYC%) = 業績換算率 × 40%</p>
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="company">元大人壽 (最高)</div>
+          <div class="num num highest">4.80%</div>
+          <div class="label" title="金美寶美元利率變動型終身壽險">金美寶美元利率變動型終身壽險</div>
+        </div>
+        <div class="stat-card">
+          <div class="company">全球人壽</div>
+          <div class="num num">4.00%</div>
+          <div class="label" title="美利12利率變動型美元終身壽險(定額給付型)">美利12利率變動型美元終身壽險(定額給付型)</div>
+        </div>
+        <div class="stat-card">
+          <div class="company">遠雄人壽</div>
+          <div class="num num">4.00%</div>
+          <div class="label" title="傳富萬世達美元利率變動型終身壽險">傳富萬世達美元利率變動型終身壽險</div>
+        </div>
+        <div class="stat-card">
+          <div class="company">富邦人壽</div>
+          <div class="num num">3.56%</div>
+          <div class="label" title="富美環球利率變動型終身壽險(OIU)">富美環球利率變動型終身壽險(OIU)</div>
+        </div>
+        <div class="stat-card">
+          <div class="company">保誠人壽</div>
+          <div class="num num">2.79%</div>
+          <div class="label" title="新美旺傳家外幣終身壽險(定期給付型)">新美旺傳家外幣終身壽險(定期給付型)</div>
+        </div>
+        <div class="stat-card">
+          <div class="company">安達人壽</div>
+          <div class="num num">2.17%</div>
+          <div class="label" title="穩富贏家變額萬能壽險(丁型)">穩富贏家變額萬能壽險(丁型)</div>
+        </div>
+      </div>
+      <div style="margin-top: 1.2em; font-size: 0.45em; color: #ccc; line-height: 1.5; text-align: left; padding: 0 40px;">
+        <ul>
+          <li>🏆 <strong>全場最高</strong>：<span class="highlight-text">元大人壽 - 金美寶美元利率變動型終身壽險 (代號 QI)</span> 首年實際佣金率達 <strong>4.80%</strong>。</li>
+          <li>💡 <strong>最新進度</strong>：已加入<strong>富邦人壽</strong>躉繳商品，富邦最高為星美富足/智富紅運，首年佣金率達 <strong>3.56%</strong>。</li>
+        </ul>
+      </div>
+      <div class="slide-footer">問大師家族辦公室 - 躉繳壽險商品佣金率分析</div>
+    </section>
+
+    <!-- Slide: 保誠人壽 -->
+    <section>
+      <h2>保誠人壽 躉繳商品佣金表</h2>
+      <div class="scrollable-slide-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%;">商品名稱</th>
+              <th>代號</th>
+              <th>起賣日</th>
+              <th>投保年齡</th>
+              <th>其他條件 / 備註</th>
+              <th>換算率</th>
+              <th>首年實際(FYC%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>享利一生終身壽險(定期給付型)</td>
+              <td><code>ACLPLN3</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.70%</td>
+              <td>1.08%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>享樂一生終身壽險(定期給付型)</td>
+              <td><code>ARLPLN20</code></td>
+              <td>2026/03/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>3.10%</td>
+              <td>1.24%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>新美旺傳家外幣終身壽險(定期給付型)</td>
+              <td><code>ARDPLU12</code></td>
+              <td>2025/07/15</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td class='highlight-text'>6.98%</td>
+              <td class='highlight-text'>2.79%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>享保障變額萬能壽險</td>
+              <td><code>BRVL2</code></td>
+              <td>2025/10/13</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.33%</td>
+              <td>0.93%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>誠億滿滿變額壽險</td>
+              <td><code>DFVLB1</code></td>
+              <td>2025/03/10</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>5.43%</td>
+              <td>2.17%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>享保障外幣變額萬能壽險</td>
+              <td><code>BRVLF1</code></td>
+              <td>2025/10/13</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.33%</td>
+              <td>0.93%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>誠億滿滿外幣變額壽險</td>
+              <td><code>DFVLBF2</code></td>
+              <td>2025/03/10</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>5.43%</td>
+              <td>2.17%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>誠億滿滿外幣變額年金保險</td>
+              <td><code>AFVABF1</code></td>
+              <td>2025/03/10</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>5.43%</td>
+              <td>2.17%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>誠億滿滿變額年金保險</td>
+              <td><code>AFVAB1</code></td>
+              <td>2025/03/10</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>5.43%</td>
+              <td>2.17%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">保誠人壽 共 9 款躉繳商品，最高首年實際佣金率為 2.79%</div>
+    </section>
+
+    <!-- Slide: 元大人壽 -->
+    <section>
+      <h2>元大人壽 躉繳商品佣金表</h2>
+      <div class="scrollable-slide-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%;">商品名稱</th>
+              <th>代號</th>
+              <th>起賣日</th>
+              <th>投保年齡</th>
+              <th>其他條件 / 備註</th>
+              <th>換算率</th>
+              <th>首年實際(FYC%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>元大金旺利率變動型終身壽險</td>
+              <td><code>JJ</code></td>
+              <td>2024/07/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.80%</td>
+              <td>1.12%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金元寶利率變動型終身壽險</td>
+              <td><code>JI</code></td>
+              <td>2024/11/18</td>
+              <td>0~75</td>
+              <td style='text-align: left;'>-</td>
+              <td>8.53%</td>
+              <td>3.41%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金元寶利率變動型終身壽險</td>
+              <td><code>JI</code></td>
+              <td>2024/11/18</td>
+              <td>76~80</td>
+              <td style='text-align: left;'>-</td>
+              <td>5.81%</td>
+              <td>2.32%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>元大臻旺美元利率變動型終身壽險</td>
+              <td><code>BQ</code></td>
+              <td>2026/03/03</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>3.26%</td>
+              <td>1.30%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>元美金旺美元利率變動型終身壽險</td>
+              <td><code>QQ</code></td>
+              <td>2024/07/29</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>3.60%</td>
+              <td>1.44%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>日優寶日圓利率變動型終身壽險</td>
+              <td><code>BJ</code></td>
+              <td>2026/03/03</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>1.86%</td>
+              <td>0.74%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>好好美美元利率變動型終身壽險</td>
+              <td><code>QP</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>9.30%</td>
+              <td>3.72%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金好美美元利率變動型終身壽險</td>
+              <td><code>BP</code></td>
+              <td>2026/03/03</td>
+              <td>0~76</td>
+              <td style='text-align: left;'>-</td>
+              <td>8.91%</td>
+              <td>3.56%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金好美美元利率變動型終身壽險</td>
+              <td><code>BP</code></td>
+              <td>2026/03/03</td>
+              <td>77~85</td>
+              <td style='text-align: left;'>-</td>
+              <td>3.26%</td>
+              <td>1.30%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>金美寶美元利率變動型終身壽險</td>
+              <td><code>QI</code></td>
+              <td>2024/11/18</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td class='highlight-text'>12.00%</td>
+              <td class='highlight-text'>4.80%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美好時刻美元養老保險</td>
+              <td><code>BD</code></td>
+              <td>2025/12/23</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.48%</td>
+              <td>0.99%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>大利元滿變額萬能壽險</td>
+              <td><code>W1</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>4.00%</td>
+              <td>1.60%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>大利元滿變額萬能壽險</td>
+              <td><code>W1</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>4.00%</td>
+              <td>1.60%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>元元豐收變額萬能壽險</td>
+              <td><code>U2</code></td>
+              <td>2025/04/28</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>5.04%</td>
+              <td>2.02%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>元元豐收變額萬能壽險</td>
+              <td><code>U2</code></td>
+              <td>2025/04/28</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.33%</td>
+              <td>0.93%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>享利元元變額萬能壽險</td>
+              <td><code>W3</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>2.30%</td>
+              <td>0.92%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>享利元元變額萬能壽險</td>
+              <td><code>W3</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.30%</td>
+              <td>0.92%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>利率變動型即期年金保險</td>
+              <td><code>AT</code></td>
+              <td>2025/09/19</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.71%</td>
+              <td>1.08%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>元元豐收外幣變額萬能壽險</td>
+              <td><code>T2</code></td>
+              <td>2026/03/03</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>5.04%</td>
+              <td>2.02%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>元元豐收外幣變額萬能壽險</td>
+              <td><code>T2</code></td>
+              <td>2026/03/03</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.33%</td>
+              <td>0.93%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美元利率變動型即期年金保險</td>
+              <td><code>AU</code></td>
+              <td>2025/09/19</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.71%</td>
+              <td>1.08%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>元元豐收外幣變額年金保險</td>
+              <td><code>T3</code></td>
+              <td>2026/03/03</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>5.04%</td>
+              <td>2.02%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>元元豐收外幣變額年金保險</td>
+              <td><code>T3</code></td>
+              <td>2026/03/03</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.33%</td>
+              <td>0.93%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>大利元滿變額年金保險</td>
+              <td><code>W2</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>4.00%</td>
+              <td>1.60%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>大利元滿變額年金保險</td>
+              <td><code>W2</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>4.00%</td>
+              <td>1.60%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>元元豐收變額年金保險</td>
+              <td><code>U3</code></td>
+              <td>2025/04/28</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>5.04%</td>
+              <td>2.02%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>元元豐收變額年金保險</td>
+              <td><code>U3</code></td>
+              <td>2025/04/28</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.33%</td>
+              <td>0.93%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>享利元元變額年金保險</td>
+              <td><code>W4</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>2.30%</td>
+              <td>0.92%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>享利元元變額年金保險</td>
+              <td><code>W4</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.30%</td>
+              <td>0.92%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">元大人壽 共 29 款躉繳商品，最高首年實際佣金率為 4.80%</div>
+    </section>
+
+    <!-- Slide: 全球人壽 -->
+    <section>
+      <h2>全球人壽 躉繳商品佣金表</h2>
+      <div class="scrollable-slide-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%;">商品名稱</th>
+              <th>代號</th>
+              <th>起賣日</th>
+              <th>投保年齡</th>
+              <th>其他條件 / 備註</th>
+              <th>換算率</th>
+              <th>首年實際(FYC%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>代代豪旺利率變動型終身壽險(定額給付型)</td>
+              <td><code>QNW</code></td>
+              <td>2025/03/03</td>
+              <td>0~69</td>
+              <td style='text-align: left;'>-</td>
+              <td>8.53%</td>
+              <td>3.41%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>代代豪旺利率變動型終身壽險(定額給付型)</td>
+              <td><code>QNW</code></td>
+              <td>2025/03/03</td>
+              <td>70~</td>
+              <td style='text-align: left;'>-</td>
+              <td>6.98%</td>
+              <td>2.79%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>有GO鑽利率變動型終身壽險(定額給付型)</td>
+              <td><code>QFD</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>3.00%</td>
+              <td>1.20%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>飛翔讚利率變動型終身壽險(定額給付型)</td>
+              <td><code>QGD</code></td>
+              <td>2025/06/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.71%</td>
+              <td>1.08%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>(國際)新全美利利率變動型美元終身壽險</td>
+              <td><code>OIC</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>3.90%</td>
+              <td>1.56%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>非常美利率變動型美元終身壽險(定額給付型)</td>
+              <td><code>FGD</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>3.30%</td>
+              <td>1.32%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>美利12利率變動型美元終身壽險(定額給付型)</td>
+              <td><code>F9W</code></td>
+              <td>2026/06/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td class='highlight-text'>10.00%</td>
+              <td class='highlight-text'>4.00%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>美旺智富利率變動型美元終身壽險(定額給付型)</td>
+              <td><code>FUW</code></td>
+              <td>2025/07/14</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td class='highlight-text'>10.00%</td>
+              <td class='highlight-text'>4.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美鑫恆盈利率變動型美元終身壽險(定額給付型)</td>
+              <td><code>FJD</code></td>
+              <td>2025/07/14</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>4.03%</td>
+              <td>1.61%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>豪利旺利率變動型美元終身壽險(定額給付型)</td>
+              <td><code>FNW</code></td>
+              <td>2024/08/19</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td class='highlight-text'>10.00%</td>
+              <td class='highlight-text'>4.00%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>豪旺世代利率變動型美元終身壽險(定額給付型)</td>
+              <td><code>FMW</code></td>
+              <td>2024/05/13</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td class='highlight-text'>10.00%</td>
+              <td class='highlight-text'>4.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富足一生利率變動型即期年金保險</td>
+              <td><code>QIA</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.30%</td>
+              <td>0.92%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富足一生利率變動型即期年金保險</td>
+              <td><code>QIA</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.70%</td>
+              <td>1.08%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">全球人壽 共 13 款躉繳商品，最高首年實際佣金率為 4.00%</div>
+    </section>
+
+    <!-- Slide: 安達人壽 -->
+    <section>
+      <h2>安達人壽 躉繳商品佣金表</h2>
+      <div class="scrollable-slide-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%;">商品名稱</th>
+              <th>代號</th>
+              <th>起賣日</th>
+              <th>投保年齡</th>
+              <th>其他條件 / 備註</th>
+              <th>換算率</th>
+              <th>首年實際(FYC%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金得益變額萬能壽險(戊型)</td>
+              <td><code>VMRE158C1</code></td>
+              <td>2025/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>4.80%</td>
+              <td>1.92%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金得益變額萬能壽險(戊型)</td>
+              <td><code>VMRE158C1</code></td>
+              <td>2025/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>4.00%</td>
+              <td>1.60%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金得益變額萬能壽險(甲型)</td>
+              <td><code>VMRA158C1</code></td>
+              <td>2025/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>4.80%</td>
+              <td>1.92%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金得益變額萬能壽險(甲型)</td>
+              <td><code>VMRA158C1</code></td>
+              <td>2025/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>4.00%</td>
+              <td>1.60%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金得益變額萬能壽險(庚型)</td>
+              <td><code>VMRG158C1</code></td>
+              <td>2025/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>4.80%</td>
+              <td>1.92%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金得益變額萬能壽險(庚型)</td>
+              <td><code>VMRG158C1</code></td>
+              <td>2025/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>4.00%</td>
+              <td>1.60%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富貴大贏家變額萬能壽險(丁型)</td>
+              <td><code>VMRD172C2</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>5.00%</td>
+              <td>2.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富貴大贏家變額萬能壽險(丁型)</td>
+              <td><code>VMRD172C2</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>3.60%</td>
+              <td>1.44%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富貴大贏家變額萬能壽險(戊型)</td>
+              <td><code>VMRE172C2</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>5.00%</td>
+              <td>2.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富貴大贏家變額萬能壽險(戊型)</td>
+              <td><code>VMRE172C2</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>3.60%</td>
+              <td>1.44%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富貴大贏家變額萬能壽險(甲型)</td>
+              <td><code>VMRA172C2</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>5.00%</td>
+              <td>2.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富貴大贏家變額萬能壽險(甲型)</td>
+              <td><code>VMRA172C2</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>3.60%</td>
+              <td>1.44%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富贏家變額萬能壽險(丁型)</td>
+              <td><code>VMRD178C</code></td>
+              <td>2025/10/22</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>3.88%</td>
+              <td>1.55%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富贏家變額萬能壽險(丁型)</td>
+              <td><code>VMRD178C</code></td>
+              <td>2025/10/22</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.33%</td>
+              <td>0.93%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富贏家變額萬能壽險(戊型)</td>
+              <td><code>VMRE178C</code></td>
+              <td>2025/10/22</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>3.88%</td>
+              <td>1.55%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富贏家變額萬能壽險(戊型)</td>
+              <td><code>VMRE178C</code></td>
+              <td>2025/10/22</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.33%</td>
+              <td>0.93%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富贏家變額萬能壽險(甲型)</td>
+              <td><code>VMRA178C</code></td>
+              <td>2025/10/22</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>3.88%</td>
+              <td>1.55%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富贏家變額萬能壽險(甲型)</td>
+              <td><code>VMRA178C</code></td>
+              <td>2025/10/22</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.33%</td>
+              <td>0.93%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>新天生贏家Plus變額萬能壽險(丁型)</td>
+              <td><code>VMRD116C5</code></td>
+              <td>2026/01/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>4.80%</td>
+              <td>1.92%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>新天生贏家Plus變額萬能壽險(丁型)</td>
+              <td><code>VMRD116C5</code></td>
+              <td>2026/01/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>3.30%</td>
+              <td>1.32%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>新天生贏家Plus變額萬能壽險(戊型)</td>
+              <td><code>VMRE116C5</code></td>
+              <td>2026/01/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>4.80%</td>
+              <td>1.92%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>新天生贏家Plus變額萬能壽險(戊型)</td>
+              <td><code>VMRE116C5</code></td>
+              <td>2026/01/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>3.30%</td>
+              <td>1.32%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>穩富贏家變額萬能壽險(丁型)</td>
+              <td><code>VMRD181C</code></td>
+              <td>2026/01/21</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td class='highlight-text'>5.43%</td>
+              <td class='highlight-text'>2.17%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>穩富贏家變額萬能壽險(丁型)</td>
+              <td><code>VMRD181C</code></td>
+              <td>2026/01/21</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td class='highlight-text'>5.43%</td>
+              <td class='highlight-text'>2.17%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>穩富贏家變額萬能壽險(戊型)</td>
+              <td><code>VMRE181C</code></td>
+              <td>2026/01/21</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td class='highlight-text'>5.43%</td>
+              <td class='highlight-text'>2.17%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>穩富贏家變額萬能壽險(戊型)</td>
+              <td><code>VMRE181C</code></td>
+              <td>2026/01/21</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td class='highlight-text'>5.43%</td>
+              <td class='highlight-text'>2.17%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>穩富贏家變額萬能壽險(甲型)</td>
+              <td><code>VMRA181C</code></td>
+              <td>2026/01/21</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td class='highlight-text'>5.43%</td>
+              <td class='highlight-text'>2.17%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>穩富贏家變額萬能壽險(甲型)</td>
+              <td><code>VMRA181C</code></td>
+              <td>2026/01/21</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td class='highlight-text'>5.43%</td>
+              <td class='highlight-text'>2.17%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金得益美元變額萬能壽險(戊型)</td>
+              <td><code>VMRE159C1</code></td>
+              <td>2025/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>4.80%</td>
+              <td>1.92%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金得益美元變額萬能壽險(戊型)</td>
+              <td><code>VMRE159C1</code></td>
+              <td>2025/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>4.00%</td>
+              <td>1.60%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金得益美元變額萬能壽險(甲型)</td>
+              <td><code>VMRA159C1</code></td>
+              <td>2025/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>4.80%</td>
+              <td>1.92%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金得益美元變額萬能壽險(甲型)</td>
+              <td><code>VMRA159C1</code></td>
+              <td>2025/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>4.00%</td>
+              <td>1.60%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金得益美元變額萬能壽險(庚型)</td>
+              <td><code>VMRG159C1</code></td>
+              <td>2025/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>4.80%</td>
+              <td>1.92%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金得益美元變額萬能壽險(庚型)</td>
+              <td><code>VMRG159C1</code></td>
+              <td>2025/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>4.00%</td>
+              <td>1.60%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富貴大贏家外幣變額萬能壽險(丁型)</td>
+              <td><code>VMRD173C1</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>5.00%</td>
+              <td>2.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富貴大贏家外幣變額萬能壽險(丁型)</td>
+              <td><code>VMRD173C1</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>3.60%</td>
+              <td>1.44%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富貴大贏家外幣變額萬能壽險(戊型)</td>
+              <td><code>VMRE173C1</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>5.00%</td>
+              <td>2.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富貴大贏家外幣變額萬能壽險(戊型)</td>
+              <td><code>VMRE173C1</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>3.60%</td>
+              <td>1.44%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富貴大贏家外幣變額萬能壽險(甲型)</td>
+              <td><code>VMRA173C1</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>5.00%</td>
+              <td>2.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富貴大贏家外幣變額萬能壽險(甲型)</td>
+              <td><code>VMRA173C1</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>3.60%</td>
+              <td>1.44%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富贏家外幣變額萬能壽險(丁型)</td>
+              <td><code>VMRD179C</code></td>
+              <td>2025/10/22</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>3.88%</td>
+              <td>1.55%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富贏家外幣變額萬能壽險(丁型)</td>
+              <td><code>VMRD179C</code></td>
+              <td>2025/10/22</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.33%</td>
+              <td>0.93%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富贏家外幣變額萬能壽險(戊型)</td>
+              <td><code>VMRE179C</code></td>
+              <td>2025/10/22</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>3.88%</td>
+              <td>1.55%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富贏家外幣變額萬能壽險(戊型)</td>
+              <td><code>VMRE179C</code></td>
+              <td>2025/10/22</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.33%</td>
+              <td>0.93%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富贏家外幣變額萬能壽險(甲型)</td>
+              <td><code>VMRA179C</code></td>
+              <td>2025/10/22</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>3.88%</td>
+              <td>1.55%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富贏家外幣變額萬能壽險(甲型)</td>
+              <td><code>VMRA179C</code></td>
+              <td>2025/10/22</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.33%</td>
+              <td>0.93%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>新天生贏家Plus外幣變額萬能壽險(丁型)</td>
+              <td><code>VMRD117C3</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>4.80%</td>
+              <td>1.92%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>新天生贏家Plus外幣變額萬能壽險(丁型)</td>
+              <td><code>VMRD117C3</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>3.30%</td>
+              <td>1.32%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>新天生贏家Plus外幣變額萬能壽險(戊型)</td>
+              <td><code>VMRE117C3</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>4.80%</td>
+              <td>1.92%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>新天生贏家Plus外幣變額萬能壽險(戊型)</td>
+              <td><code>VMRE117C3</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>3.30%</td>
+              <td>1.32%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>穩富贏家外幣變額萬能壽險(丁型)</td>
+              <td><code>VMRD182C</code></td>
+              <td>2026/01/21</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td class='highlight-text'>5.43%</td>
+              <td class='highlight-text'>2.17%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>穩富贏家外幣變額萬能壽險(丁型)</td>
+              <td><code>VMRD182C</code></td>
+              <td>2026/01/21</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td class='highlight-text'>5.43%</td>
+              <td class='highlight-text'>2.17%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>穩富贏家外幣變額萬能壽險(戊型)</td>
+              <td><code>VMRE182C</code></td>
+              <td>2026/01/21</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td class='highlight-text'>5.43%</td>
+              <td class='highlight-text'>2.17%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>穩富贏家外幣變額萬能壽險(戊型)</td>
+              <td><code>VMRE182C</code></td>
+              <td>2026/01/21</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td class='highlight-text'>5.43%</td>
+              <td class='highlight-text'>2.17%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>穩富贏家外幣變額萬能壽險(甲型)</td>
+              <td><code>VMRA182C</code></td>
+              <td>2026/01/21</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td class='highlight-text'>5.43%</td>
+              <td class='highlight-text'>2.17%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>穩富贏家外幣變額萬能壽險(甲型)</td>
+              <td><code>VMRA182C</code></td>
+              <td>2026/01/21</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td class='highlight-text'>5.43%</td>
+              <td class='highlight-text'>2.17%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金得益美元變額年金保險</td>
+              <td><code>VA157FC1</code></td>
+              <td>2025/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>4.50%</td>
+              <td>1.80%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金得益美元變額年金保險</td>
+              <td><code>VA157FC1</code></td>
+              <td>2025/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>3.70%</td>
+              <td>1.48%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富貴大贏家外幣變額年金保險</td>
+              <td><code>VA171FC1</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>5.00%</td>
+              <td>2.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富貴大贏家外幣變額年金保險</td>
+              <td><code>VA171FC1</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>3.60%</td>
+              <td>1.44%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富贏家外幣變額年金保險</td>
+              <td><code>VA177FC</code></td>
+              <td>2025/10/22</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>3.88%</td>
+              <td>1.55%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富贏家外幣變額年金保險</td>
+              <td><code>VA177FC</code></td>
+              <td>2025/10/22</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.33%</td>
+              <td>0.93%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>新天生贏家Plus外幣變額年金保險</td>
+              <td><code>VA118FC3</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>4.30%</td>
+              <td>1.72%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>新天生贏家Plus外幣變額年金保險</td>
+              <td><code>VA118FC3</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.70%</td>
+              <td>1.08%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>穩富贏家外幣變額年金保險</td>
+              <td><code>VA180FC</code></td>
+              <td>2026/01/21</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td class='highlight-text'>5.43%</td>
+              <td class='highlight-text'>2.17%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>穩富贏家外幣變額年金保險</td>
+              <td><code>VA180FC</code></td>
+              <td>2026/01/21</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td class='highlight-text'>5.43%</td>
+              <td class='highlight-text'>2.17%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金得益變額年金保險</td>
+              <td><code>VA157TW1</code></td>
+              <td>2025/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>4.50%</td>
+              <td>1.80%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金得益變額年金保險</td>
+              <td><code>VA157TW1</code></td>
+              <td>2025/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>3.70%</td>
+              <td>1.48%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富貴大贏家變額年金保險</td>
+              <td><code>VA171TW2</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>5.00%</td>
+              <td>2.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富貴大贏家變額年金保險</td>
+              <td><code>VA171TW2</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>3.60%</td>
+              <td>1.44%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富贏家變額年金保險</td>
+              <td><code>VA177TW</code></td>
+              <td>2025/10/22</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>3.88%</td>
+              <td>1.55%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富贏家變額年金保險</td>
+              <td><code>VA177TW</code></td>
+              <td>2025/10/22</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.33%</td>
+              <td>0.93%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>新天生贏家Plus變額年金保險</td>
+              <td><code>VA118TW4</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td>4.30%</td>
+              <td>1.72%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>新天生贏家Plus變額年金保險</td>
+              <td><code>VA118TW4</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.70%</td>
+              <td>1.08%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>穩富贏家變額年金保險</td>
+              <td><code>VA180TW</code></td>
+              <td>2026/01/21</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—目標保費</td>
+              <td class='highlight-text'>5.43%</td>
+              <td class='highlight-text'>2.17%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>穩富贏家變額年金保險</td>
+              <td><code>VA180TW</code></td>
+              <td>2026/01/21</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td class='highlight-text'>5.43%</td>
+              <td class='highlight-text'>2.17%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">安達人壽 共 76 款躉繳商品，最高首年實際佣金率為 2.17%</div>
+    </section>
+
+    <!-- Slide: 富邦人壽 -->
+    <section>
+      <h2>富邦人壽 躉繳商品佣金表</h2>
+      <div class="scrollable-slide-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%;">商品名稱</th>
+              <th>代號</th>
+              <th>起賣日</th>
+              <th>投保年齡</th>
+              <th>其他條件 / 備註</th>
+              <th>換算率</th>
+              <th>首年實際(FYC%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富好鑽利率變動型增額終身壽險</td>
+              <td><code>ICH</code></td>
+              <td>2026/03/13</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>1.98%</td>
+              <td>0.79%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富利傳家利率變動型終身壽險</td>
+              <td><code>IBZ</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>6.90%</td>
+              <td>2.76%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富裕長紅增額分紅終身壽險</td>
+              <td><code>PAO</code></td>
+              <td>2025/11/24</td>
+              <td>0~70</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.87%</td>
+              <td>1.15%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富裕長紅增額分紅終身壽險</td>
+              <td><code>PAO</code></td>
+              <td>2025/11/24</td>
+              <td>71~75</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.56%</td>
+              <td>1.02%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>圓滿鑽利率變動型增額終身壽險</td>
+              <td><code>ICB</code></td>
+              <td>2023/11/03</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.00%</td>
+              <td>0.80%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>優世代平準型定期壽險</td>
+              <td><code>SPV1</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>保障年期:10</td>
+              <td>6.30%</td>
+              <td>2.52%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>優世代平準型定期壽險</td>
+              <td><code>SPV1</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>保障年期:15</td>
+              <td>7.00%</td>
+              <td>2.80%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>優世代平準型定期壽險</td>
+              <td><code>SPV1</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>保障年期:20</td>
+              <td>7.00%</td>
+              <td>2.80%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>優世代平準型定期壽險</td>
+              <td><code>SPV1</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>保障年期:25</td>
+              <td>7.00%</td>
+              <td>2.80%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>優世代平準型定期壽險</td>
+              <td><code>SPV1</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>保障年期:30</td>
+              <td>7.00%</td>
+              <td>2.80%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>優世代平準型定期壽險</td>
+              <td><code>SPV1</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>保障年期:35</td>
+              <td>7.00%</td>
+              <td>2.80%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>優世代平準型定期壽險</td>
+              <td><code>SPV1</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>保障年期:40</td>
+              <td>7.00%</td>
+              <td>2.80%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>優世代遞減型定期壽險</td>
+              <td><code>SPV5</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>保障年期:10</td>
+              <td>5.60%</td>
+              <td>2.24%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>優世代遞減型定期壽險</td>
+              <td><code>SPV5</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>保障年期:15</td>
+              <td>6.00%</td>
+              <td>2.40%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>優世代遞減型定期壽險</td>
+              <td><code>SPV5</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>保障年期:20</td>
+              <td>6.00%</td>
+              <td>2.40%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>優世代遞減型定期壽險</td>
+              <td><code>SPV5</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>保障年期:25</td>
+              <td>6.00%</td>
+              <td>2.40%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>優世代遞減型定期壽險</td>
+              <td><code>SPV5</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>保障年期:30</td>
+              <td>6.00%</td>
+              <td>2.40%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>優世代遞減型定期壽險</td>
+              <td><code>SPV5</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>保障年期:35</td>
+              <td>6.00%</td>
+              <td>2.40%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>優世代遞減型定期壽險</td>
+              <td><code>SPV5</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>保障年期:40</td>
+              <td>6.00%</td>
+              <td>2.40%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金盈美滿外幣增額終身壽險</td>
+              <td><code>FCF</code></td>
+              <td>2026/01/12</td>
+              <td>0~74</td>
+              <td style='text-align: left;'>-</td>
+              <td>8.14%</td>
+              <td>3.26%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金盈美滿外幣增額終身壽險</td>
+              <td><code>FCF</code></td>
+              <td>2026/01/12</td>
+              <td>75~80</td>
+              <td style='text-align: left;'>-</td>
+              <td>6.67%</td>
+              <td>2.67%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>星美富足外幣分紅終身壽險</td>
+              <td><code>PFG</code></td>
+              <td>2024/07/10</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>8.90%</td>
+              <td>3.56%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美盈鴻旺外幣利率變動型終身壽險</td>
+              <td><code>FBX</code></td>
+              <td>2026/03/31</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>4.77%</td>
+              <td>1.91%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美富豐沛外幣保險</td>
+              <td><code>FED</code></td>
+              <td>2026/01/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>3.10%</td>
+              <td>1.24%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美滿長紅外幣分紅終身壽險</td>
+              <td><code>PFU</code></td>
+              <td>2025/09/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.56%</td>
+              <td>1.02%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美滿鑽外幣利率變動型增額終身壽險</td>
+              <td><code>FAT</code></td>
+              <td>2023/03/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>1.60%</td>
+              <td>0.64%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>富美環球利率變動型終身壽險(OIU)</td>
+              <td><code>OIB</code></td>
+              <td>2025/07/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td class='highlight-text'>8.91%</td>
+              <td class='highlight-text'>3.56%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富紅運外幣分紅終身壽險</td>
+              <td><code>PFK</code></td>
+              <td>2025/07/21</td>
+              <td>0~74</td>
+              <td style='text-align: left;'>-</td>
+              <td>8.90%</td>
+              <td>3.56%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富紅運外幣分紅終身壽險</td>
+              <td><code>PFK</code></td>
+              <td>2025/07/21</td>
+              <td>75~80</td>
+              <td style='text-align: left;'>-</td>
+              <td>6.98%</td>
+              <td>2.79%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>智富美家外幣利率變動型終身壽險</td>
+              <td><code>FAX</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>8.10%</td>
+              <td>3.24%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>澳運傳富外幣利率變動型終身壽險</td>
+              <td><code>FBN</code></td>
+              <td>2024/09/23</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>8.76%</td>
+              <td>3.50%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>鑫樂悠利率變動型即期年金保險(乙型)</td>
+              <td><code>SBA</code></td>
+              <td>2025/02/05</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>1.94%</td>
+              <td>0.78%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>享美鑫外幣利率變動型即期年金保險(乙型)</td>
+              <td><code>SAZ</code></td>
+              <td>2025/02/05</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>1.94%</td>
+              <td>0.78%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>鑫享外幣利率變動型即期年金保險(乙型)</td>
+              <td><code>SBC1</code></td>
+              <td>2025/04/28</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>1.94%</td>
+              <td>0.78%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>鑫享外幣利率變動型即期年金保險(乙型)</td>
+              <td><code>SBC2</code></td>
+              <td>2025/04/28</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>1.94%</td>
+              <td>0.78%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>鑫享外幣利率變動型即期年金保險(乙型)</td>
+              <td><code>SBC3</code></td>
+              <td>2025/04/28</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>1.94%</td>
+              <td>0.78%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>外幣計價富利人生變額年金保險(V1)</td>
+              <td><code>VAUF</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.30%</td>
+              <td>0.92%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>真好利變額年金保險</td>
+              <td><code>VCAT</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'><span title='投資型—超額保費
+(【保費】
+~未滿200萬)'>投資型—超額保費
+(【保費】
+~未滿20...</span></td>
+              <td>2.20%</td>
+              <td>0.88%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>真好利變額年金保險</td>
+              <td><code>VCAT</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'><span title='投資型—超額保費
+(【保費】
+200萬以上~)'>投資型—超額保費
+(【保費】
+200萬以...</span></td>
+              <td>1.70%</td>
+              <td>0.68%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>富利人生變額年金保險(V1)</td>
+              <td><code>VAUT</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>投資型—超額保費</td>
+              <td>2.30%</td>
+              <td>0.92%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">富邦人壽 共 40 款躉繳商品，最高首年實際佣金率為 3.56%</div>
+    </section>
+
+    <!-- Slide: 遠雄人壽 -->
+    <section>
+      <h2>遠雄人壽 躉繳商品佣金表</h2>
+      <div class="scrollable-slide-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%;">商品名稱</th>
+              <th>代號</th>
+              <th>起賣日</th>
+              <th>投保年齡</th>
+              <th>其他條件 / 備註</th>
+              <th>換算率</th>
+              <th>首年實際(FYC%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美滿雄go利2利率變動型增額終身壽險</td>
+              <td><code>WQ1</code></td>
+              <td>2025/03/31</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.71%</td>
+              <td>1.08%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美滿雄go利利率變動型增額終身壽險</td>
+              <td><code>WN1</code></td>
+              <td>2024/09/02</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.71%</td>
+              <td>1.08%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美滿雄福利2利率變動型增額終身壽險</td>
+              <td><code>WR1</code></td>
+              <td>2025/05/26</td>
+              <td>0~69</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.33%</td>
+              <td>0.93%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美滿雄福利2利率變動型增額終身壽險</td>
+              <td><code>WR1</code></td>
+              <td>2025/05/26</td>
+              <td>70~</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.09%</td>
+              <td>0.84%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>傳富雄保倍2利率變動型終身壽險</td>
+              <td><code>WO1</code></td>
+              <td>2025/05/16</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>8.53%</td>
+              <td>3.41%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美滿固特益美元養老保險</td>
+              <td><code>BT1</code></td>
+              <td>2025/11/12</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.71%</td>
+              <td>1.08%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美滿美利固美元養老保險</td>
+              <td><code>BQ1</code></td>
+              <td>2025/08/27</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.71%</td>
+              <td>1.08%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美滿美利旺美元利率變動型終身壽險</td>
+              <td><code>BO1</code></td>
+              <td>2025/09/17</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>4.73%</td>
+              <td>1.89%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美滿美利讚美元利率變動型增額終身壽險</td>
+              <td><code>BB1</code></td>
+              <td>2024/10/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>3.49%</td>
+              <td>1.40%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美滿唯固利美元養老保險</td>
+              <td><code>BY1</code></td>
+              <td>2026/03/13</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>3.10%</td>
+              <td>1.24%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美滿超多旺2美元利率變動型增額終身壽險</td>
+              <td><code>BI1</code></td>
+              <td>2025/03/31</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>4.26%</td>
+              <td>1.70%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>傳富萬世達美元利率變動型終身壽險</td>
+              <td><code>BV1</code></td>
+              <td>2026/04/30</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td class='highlight-text'>10.00%</td>
+              <td class='highlight-text'>4.00%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>傳富萬豪美元利率變動型終身壽險</td>
+              <td><code>BH1</code></td>
+              <td>2025/05/16</td>
+              <td>0~75</td>
+              <td style='text-align: left;'>-</td>
+              <td class='highlight-text'>10.00%</td>
+              <td class='highlight-text'>4.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>傳富萬豪美元利率變動型終身壽險</td>
+              <td><code>BH1</code></td>
+              <td>2025/05/16</td>
+              <td>76~</td>
+              <td style='text-align: left;'>-</td>
+              <td>8.53%</td>
+              <td>3.41%</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>傳富萬寶龍美元利率變動型終身壽險</td>
+              <td><code>SY1</code></td>
+              <td>2024/09/01</td>
+              <td>0~65</td>
+              <td style='text-align: left;'>-</td>
+              <td class='highlight-text'>10.00%</td>
+              <td class='highlight-text'>4.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>傳富萬寶龍美元利率變動型終身壽險</td>
+              <td><code>SY1</code></td>
+              <td>2024/09/01</td>
+              <td>66~</td>
+              <td style='text-align: left;'>-</td>
+              <td>9.70%</td>
+              <td>3.88%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>有利HIGH利率變動型年金保險(甲型)</td>
+              <td><code>NIX</code></td>
+              <td>2016/09/12</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>1.60%</td>
+              <td>0.64%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>新躉繳利率變動型即期年金保險</td>
+              <td><code>NJD</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.70%</td>
+              <td>1.08%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>保利HIGH美元利率變動型年金保險(甲型)</td>
+              <td><code>NZB</code></td>
+              <td>2024/01/12</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>1.60%</td>
+              <td>0.64%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美元躉繳利率變動型即期年金保險</td>
+              <td><code>NZA</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td style='text-align: left;'>-</td>
+              <td>2.70%</td>
+              <td>1.08%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">遠雄人壽 共 20 款躉繳商品，最高首年實際佣金率為 4.00%</div>
+    </section>
+
+    <!-- Slide: Conclusion -->
+    <section data-background-image="images/ending.jpg" data-background-opacity="0.3" data-background-size="cover">
+      <div class="end-slide">
+        <h1 style="color:var(--accent2); margin-bottom: 0.5em;">家族辦公室財務洞察 (躉繳)</h1>
+        <div style="font-size: 0.45em; color: #ddd; text-align: left; padding: 0 50px; line-height: 1.7;">
+          <ul>            <li>🏆 <strong>首年實際佣金率全場冠軍</strong>：由 <span class='highlight-text'>元大人壽 - 金美寶美元利率變動型終身壽險 (4.80%)</span> 奪得。</li>            <li>💼 <strong>元大人壽 最高</strong>：金美寶美元利率變動型終身壽險 (實際 FYC% 達 <strong>4.80%</strong>)</li>            <li>💼 <strong>全球人壽 最高</strong>：美利12利率變動型美元終身壽險(定額給付型) (實際 FYC% 達 <strong>4.00%</strong>)</li>            <li>💼 <strong>遠雄人壽 最高</strong>：傳富萬世達美元利率變動型終身壽險 (實際 FYC% 達 <strong>4.00%</strong>)</li>            <li>💼 <strong>富邦人壽 最高</strong>：富美環球利率變動型終身壽險(OIU) (實際 FYC% 達 <strong>3.56%</strong>)</li>            <li>💼 <strong>保誠人壽 最高</strong>：新美旺傳家外幣終身壽險(定期給付型) (實際 FYC% 達 <strong>2.79%</strong>)</li>            <li>💼 <strong>安達人壽 最高</strong>：穩富贏家變額萬能壽險(丁型) (實際 FYC% 達 <strong>2.17%</strong>)</li>
+          </ul>
+        </div>
+        <p class="tagline" style="margin-top: 1.5em; font-size: 0.6em; color: #999;">— 精準配置 · 穩健傳承 —</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    transition: 'slide',
+    transitionSpeed: 'default',
+    backgroundTransition: 'fade',
+    center: true,
+    progress: true,
+    controls: true,
+    slideNumber: 'c/t',
+    plugins: []
+  });
+</script>
+</body>
+</html>
